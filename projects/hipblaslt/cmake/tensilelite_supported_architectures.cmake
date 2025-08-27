@@ -11,8 +11,10 @@ set(SUPPORTED_ARCHITECTURES "")
 # gfx10XX architectures (e.g., gfx1010, gfx1011, gfx1030, etc...) are technically supported by tensilelite,
 # but are NOT included in the default "all" build in hipBLASLt. This is because "extops" builds are not supported 
 # for legacy devices. Including these architectures would result in build failures or incomplete feature support.
+# gfx906 is now supported for extops as it uses standard buffer instructions that are compatible with the architecture.
 if(NOT BUILD_ADDRESS_SANITIZER)
     list(APPEND BASE_ARCHITECTURES 
+        "gfx906"
         "gfx908"
         "gfx90a"
         "gfx942"
@@ -27,6 +29,8 @@ if(NOT BUILD_ADDRESS_SANITIZER)
     
     set(SUPPORTED_ARCHITECTURES ${BASE_ARCHITECTURES})
     list(APPEND SUPPORTED_ARCHITECTURES 
+        "gfx906:xnack+"
+        "gfx906:xnack-"
         "gfx908:xnack+"
         "gfx908:xnack-"
         "gfx90a:xnack+"
@@ -35,6 +39,7 @@ if(NOT BUILD_ADDRESS_SANITIZER)
 else()
     # For address sanitizer builds, base and supported are the same
     list(APPEND BASE_ARCHITECTURES 
+        "gfx906:xnack+"
         "gfx908:xnack+"
         "gfx90a:xnack+"
         "gfx942:xnack+"
